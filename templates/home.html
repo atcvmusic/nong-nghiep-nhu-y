@@ -1,0 +1,13 @@
+
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nông Nghiệp Như Ý</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<header><div class="logo">🌱 <b>NÔNG NGHIỆP NHƯ Ý</b><small>Giải pháp dinh dưỡng & bảo vệ cây trồng</small></div><nav><a href="/">Trang chủ</a><a href="#shop">Sản phẩm</a><a href="#contact">Liên hệ</a><a href="/admin">Admin</a></nav></header>
+<section class="hero"><div><span>ĐỒNG HÀNH CÙNG NHÀ NÔNG</span><h1>MÙA MÀNG BỘI THU</h1><p>Sản phẩm nông nghiệp chất lượng và tư vấn kỹ thuật tận tâm.</p><a class="btn" href="#shop">Xem sản phẩm</a></div></section>
+<main><section id="shop"><h2>Sản phẩm</h2><div class="products">{% for p in products %}<article class="card"><div class="pic">{{p.icon}}</div><h3>{{p.name}}</h3><p>{{p.description}}</p><b class="price">{{"{:,.0f}".format(p.price).replace(",",".")}} đ / {{p.unit}}</b><p>Tồn kho: {{p.stock}}</p><button class="btn" onclick='add({{p.id|tojson}},{{p.name|tojson}},{{p.price}},{{p.stock}})'>Thêm vào giỏ</button></article>{% endfor %}</div></section>
+<section id="contact" class="contact"><h2>Đặt hàng</h2><div id="cart">Giỏ hàng trống</div><input id="customer" placeholder="Họ tên"><input id="phone" placeholder="Số điện thoại"><input id="address" placeholder="Địa chỉ"><textarea id="note" placeholder="Ghi chú"></textarea><button class="btn" onclick="checkout()">Gửi đơn hàng</button><div id="result"></div></section></main>
+<script>
+let cart=[];
+function add(id,name,price,stock){if(!stock)return alert("Sản phẩm hết hàng");let x=cart.find(x=>x.id===id);if(x)x.qty++;else cart.push({id,name,price,qty:1});render()}
+function render(){document.getElementById("cart").innerHTML=cart.length?cart.map(x=>`${x.name} × ${x.qty} = ${(x.price*x.qty).toLocaleString("vi-VN")} đ`).join("<br>"):"Giỏ hàng trống"}
+async function checkout(){if(!cart.length)return alert("Chưa có sản phẩm");let r=await fetch("/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({customer:customer.value,phone:phone.value,address:address.value,note:note.value,items:cart})});let d=await r.json();if(d.ok){result.innerHTML="<div class='success'>Đặt hàng thành công! Mã đơn #"+d.order_id+"</div>";cart=[];render()}else alert(d.error||"Không thể đặt hàng")}
+</script></body></html>
