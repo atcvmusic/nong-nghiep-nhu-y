@@ -1,14 +1,10 @@
-# Nông Nghiệp Như Ý - Online Shop
-Bản Flask + SQLite có website bán hàng, giỏ hàng, đặt hàng và Admin.
+# Nông Nghiệp Như Ý – Online Shop V2
 
-## Chạy thử
-1. Python 3.10+
-2. `pip install -r requirements.txt`
-3. `python app.py`
-4. Mở `http://localhost:5000`
-5. Admin: `http://localhost:5000/admin`
-   - Tài khoản: `admin`
-   - Mật khẩu: `123456`
+Bản cập nhật: responsive, tìm kiếm/lọc sản phẩm, giỏ hàng, đặt hàng, Admin dashboard, CRUD sản phẩm, tồn kho, trạng thái đơn, chi tiết đơn, CSV, doanh thu.
 
-Trước khi đưa lên Internet, hãy đổi ADMIN_USER, ADMIN_PASS và SECRET_KEY bằng biến môi trường.
-Có thể triển khai lên dịch vụ hosting hỗ trợ Python/Flask (ví dụ Render, Railway, VPS). SQLite phù hợp demo/nhỏ; khi lượng đơn tăng nên chuyển sang PostgreSQL.
+Render Build: `pip install -r requirements.txt`
+Render Start: `gunicorn app:app`
+
+Environment variables nên đặt: SECRET_KEY, ADMIN_USER, ADMIN_PASS, SHOP_PHONE, SHOP_ZALO.
+
+SQLite phù hợp demo/nhỏ; bán hàng thật nên dùng PostgreSQL hoặc persistent disk.
